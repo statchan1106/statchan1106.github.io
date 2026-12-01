@@ -75,13 +75,13 @@
     /* ─── Profile header ─────────────────────────────────── */
     .profile {
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: 2.5rem;
       align-items: start;
       padding: 3.5rem 0 2.5rem;
     }
     .profile img {
-      width: 200px;
+      width: 260px;
       height: auto;
       aspect-ratio: 3 / 4;
       object-fit: cover;
@@ -190,6 +190,9 @@
     .pub-authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
     .pub-venue { margin-top: 0.1rem; font-size: 0.98rem; }
     .pub-venue em { color: var(--ink); }
+    .pub-venue a.venue em { color: inherit; }
+    .pub-venue a.venue { color: var(--ink); border-bottom: 1px dotted var(--muted); }
+    .pub-venue a.venue:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
     .pub-venue .year { color: var(--muted); }
     .status {
       display: inline-block;
@@ -267,7 +270,7 @@
     /* ─── Responsive ─────────────────────────────────────── */
     @media (max-width: 680px) {
       .profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
-      .profile img { width: 150px; }
+      .profile img { width: 200px; }
       h1 { font-size: 1.9rem; }
       .nav-links { gap: 1rem; }
       .nav-name { display: none; }
@@ -340,6 +343,7 @@
       <li>Distribution-free Inference</li>
       <li>Causal Inference</li>
       <li>Statistical Learning Theory</li>
+      <li>LLM Evaluation</li>
     </ul>
   </section>
 
@@ -355,48 +359,6 @@
     <ol class="pub-list">
 
       <li class="pub">
-        <div class="pub-title">General Frameworks for Conditional Two-Sample Testing</div>
-        <div class="pub-authors"><span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Suman Cha<sup class="eq">*</sup>, Ilmun Kim</div>
-        <div class="pub-venue"><em>Biometrika</em>, <span class="year">2026</span><span class="status published">Published</span></div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2410.16636" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://academic.oup.com/biomet/advance-article/doi/10.1093/biomet/asag062/9002861" target="_blank" rel="noopener noreferrer">Journal</a>
-          <a href="https://github.com/suman-cha/Cond2ST" target="_blank" rel="noopener noreferrer">Code</a>
-        </div>
-      </li>
-
-      <li class="pub">
-        <div class="pub-title">More Permutations Do Not Always Increase Power: Non-monotonicity in Monte Carlo Permutation Tests</div>
-        <div class="pub-authors">Suman Cha<sup class="eq">*</sup>, <span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Antonin Schrab, Ilmun Kim</div>
-        <div class="pub-venue"><em>Statistical Science</em>, <span class="year">2026</span><span class="status accepted">Accepted</span></div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2605.03886" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://github.com/suman-cha/mc-perm-power" target="_blank" rel="noopener noreferrer">Code</a>
-        </div>
-      </li>
-
-      <li class="pub">
-        <div class="pub-title">A Sharper Hoeffding Bound for Weighted Sums of Exchangeable Random Variables</div>
-        <div class="pub-authors"><span class="me">Seongchan Lee</span>, Ilmun Kim</div>
-        <div class="pub-venue"><em>Electronic Communications in Probability</em>, <span class="year">2026</span><span class="status published">Published</span></div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2608.04900" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/A-sharper-Hoeffding-bound-for-weighted-sums-of-exchangeable-random/10.1214/26-ECP818.full" target="_blank" rel="noopener noreferrer">Journal</a>
-          <a href="https://statchan1106.github.io/exchangeable-hoeffding-lean/index.html" target="_blank" rel="noopener noreferrer">Lean Formalization</a>
-        </div>
-      </li>
-
-      <li class="pub">
-        <div class="pub-title">Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses</div>
-        <div class="pub-authors">Kangjun Noh, <span class="me">Seongchan Lee</span>, Ilmun Kim, Kyungwoo Song</div>
-        <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, <span class="year">2026</span><span class="status published">Published</span></div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2602.01285" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://github.com/MLAI-Yonsei/MACI" target="_blank" rel="noopener noreferrer">Code</a>
-        </div>
-      </li>
-
-      <li class="pub">
         <div class="pub-title">FUSE: Feature-Wise Unified Specialization with Cross-Column Exchange for Mixed-Type Tabular Flow Matching</div>
         <div class="pub-authors">Suman Cha, <span class="me">Seongchan Lee</span>, Dohyun Ko, Hyunjoong Kim</div>
         <div class="pub-venue"><em>Preprint</em>, <span class="year">2026</span><span class="status review">Under Review</span></div>
@@ -406,6 +368,47 @@
         </div>
       </li>
 
+      <li class="pub">
+        <div class="pub-title">A Sharper Hoeffding Bound for Weighted Sums of Exchangeable Random Variables</div>
+        <div class="pub-authors"><span class="me">Seongchan Lee</span>, Ilmun Kim</div>
+        <div class="pub-venue"><a class="venue" href="https://imstat.org/journals-and-publications/electronic-communications-in-probability/" target="_blank" rel="noopener noreferrer"><em>Electronic Communications in Probability</em></a>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2608.04900" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/A-sharper-Hoeffding-bound-for-weighted-sums-of-exchangeable-random/10.1214/26-ECP818.full" target="_blank" rel="noopener noreferrer">Journal</a>
+          <a href="https://statchan1106.github.io/exchangeable-hoeffding-lean/index.html" target="_blank" rel="noopener noreferrer">Lean Formalization</a>
+        </div>
+      </li>
+
+      <li class="pub">
+        <div class="pub-title">More Permutations Do Not Always Increase Power: Non-monotonicity in Monte Carlo Permutation Tests</div>
+        <div class="pub-authors">Suman Cha<sup class="eq">*</sup>, <span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Antonin Schrab, Ilmun Kim</div>
+        <div class="pub-venue"><a class="venue" href="https://imstat.org/journals-and-publications/statistical-science/" target="_blank" rel="noopener noreferrer"><em>Statistical Science</em></a>, <span class="year">2026</span><span class="status accepted">Accepted</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2605.03886" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://github.com/suman-cha/mc-perm-power" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
+
+      <li class="pub">
+        <div class="pub-title">Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses</div>
+        <div class="pub-authors">Kangjun Noh, <span class="me">Seongchan Lee</span>, Ilmun Kim, Kyungwoo Song</div>
+        <div class="pub-venue"><a class="venue" href="https://iclr.cc/Conferences/2026" target="_blank" rel="noopener noreferrer"><em>International Conference on Learning Representations (ICLR)</em></a>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2602.01285" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://github.com/MLAI-Yonsei/MACI" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
+
+      <li class="pub">
+        <div class="pub-title">General Frameworks for Conditional Two-Sample Testing</div>
+        <div class="pub-authors"><span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Suman Cha<sup class="eq">*</sup>, Ilmun Kim</div>
+        <div class="pub-venue"><a class="venue" href="https://academic.oup.com/biomet" target="_blank" rel="noopener noreferrer"><em>Biometrika</em></a>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2410.16636" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://academic.oup.com/biomet/advance-article/doi/10.1093/biomet/asag062/9002861" target="_blank" rel="noopener noreferrer">Journal</a>
+          <a href="https://github.com/suman-cha/Cond2ST" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
     </ol>
     <p class="note"><sup class="eq">*</sup> Equal contribution</p>
   </section>
