@@ -2,1265 +2,469 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Seongchan Lee | Graduate Researcher</title>
   <meta name="description" content="Seongchan Lee — graduate researcher in statistics, statistical inference, and machine learning at KAIST." />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
   <style>
-    /* ─── Reset & Tokens ─────────────────────────────────── */
+    /* ─── Tokens ─────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #F5F2EC;
-      --bg-alt:    #EFECE4;
-      --card:      #FFFFFF;
-      --ink:       #1A1814;
-      --ink-soft:  #48443E;
-      --ink-muted: #625D55;
-      --font-body: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
-      --accent:    #AD3E29;
-      --accent2:   #245D91;
-      --rule:      #D6D0C4;
-      --tag-bg:    #EAE6DD;
-      --radius:    4px;
-      --shadow:    0 2px 12px rgba(0,0,0,0.06);
-      --shadow-lg: 0 8px 32px rgba(0,0,0,0.09);
+      --bg:       #FFFFFF;
+      --bg-soft:  #F6F7F9;
+      --ink:      #1B1F24;
+      --ink-soft: #3F4650;
+      --muted:    #6B7280;
+      --rule:     #E3E6EA;
+      --accent:   #0B4F8A;   /* deep academic blue */
+      --accent-h: #083A66;
+      --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+      --sans:  'Inter', system-ui, -apple-system, sans-serif;
+      --w: 880px;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.75;
-      overflow-x: hidden;
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Paper-grain texture overlay */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.18;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-h); text-decoration: underline; text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-    /* ─── Navigation ─────────────────────────────────────── */
+    .wrap { max-width: var(--w); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ─── Nav ────────────────────────────────────────────── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    nav .wrap {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 3rem;
-      background: rgba(245,242,236,0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--rule);
-      z-index: 100;
+      height: 3.5rem;
     }
-
-    .nav-logo {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ink-soft);
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.25rem;
-      padding: 0.25rem 0;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* ─── Hero ───────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-      align-items: center;
-      padding: 9rem 3rem 5rem;
-      gap: 5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.1s ease forwards;
-    }
-
-    h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 5.5vw, 5rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.4rem;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.22s ease forwards;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-desc {
+    .nav-name {
+      font-family: var(--serif);
+      font-weight: 600;
       font-size: 1.05rem;
-      color: var(--ink-soft);
-      max-width: 44ch;
-      margin-bottom: 2.5rem;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.36s ease forwards;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.5s ease forwards;
-    }
-
-    /* ─── Buttons ────────────────────────────────────────── */
-    .btn {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 0.8rem 1.7rem;
-      border-radius: var(--radius);
-      transition: all 0.22s ease;
-      cursor: pointer;
-      border: none;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
-
-    .btn-outline {
-      background: transparent;
       color: var(--ink);
-      border: 1.5px solid var(--rule);
     }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    /* ─── Hero Photo Card ────────────────────────────────── */
-    .hero-card {
-      opacity: 0;
-      animation: fadeIn 1.1s 0.45s ease forwards;
-      position: relative;
-    }
-
-    .photo-frame {
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 3 / 4;
-      background: var(--ink);
-      border-radius: var(--radius);
-      overflow: hidden;
-      position: relative;
-      margin-right: auto;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Floating info chips */
-    .hero-chips {
-      position: absolute;
-      bottom: -1.2rem;
-      left: -1.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .chip {
-      background: var(--card);
-      border: 1px solid var(--rule);
-      padding: 0.38rem 0.9rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
+    .nav-name:hover { color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.875rem;
       color: var(--ink-soft);
-      border-radius: var(--radius);
-      white-space: nowrap;
-      box-shadow: var(--shadow);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
+
+    /* ─── Profile header ─────────────────────────────────── */
+    .profile {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+      padding: 3.5rem 0 2.5rem;
+    }
+    .profile img {
+      width: 200px;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: 6px;
+      display: block;
+      background: var(--bg-soft);
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.15rem;
+    }
+    .name-ko {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 0.4rem;
+      letter-spacing: 0;
+    }
+    .position {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+    .position .affil { color: var(--ink); font-weight: 500; }
+    .profile .bio p { margin-bottom: 0.8rem; color: var(--ink-soft); }
+    .profile .bio p:last-child { margin-bottom: 0; }
+
+    .profile-links {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+    }
+    .profile-links a {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.32rem 0.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      transition: border-color .15s, color .15s;
+    }
+    .profile-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .profile-links svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .email-line {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
     }
 
-    /* ─── Section Shared ─────────────────────────────────── */
-    .section-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 6rem 3rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1.4rem;
-      margin-bottom: 3rem;
-      padding-bottom: 1rem;
+    /* ─── Sections ───────────────────────────────────────── */
+    section { padding: 2rem 0 1rem; }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
       border-bottom: 1px solid var(--rule);
     }
 
-    .section-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--accent);
-      letter-spacing: 0.18em;
-      flex-shrink: 0;
+    .interests {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: 0.85rem;
     }
-
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-    }
-
-    /* ─── About ──────────────────────────────────────────── */
-    #about {
-      background: var(--bg);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 3fr 1.4fr;
-      gap: 5rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      font-size: 1.03rem;
+    .interests li {
+      background: var(--bg-soft);
+      border: 1px solid var(--rule);
       color: var(--ink-soft);
-      margin-bottom: 1.1rem;
-      max-width: 58ch;
-      line-height: 1.85;
-    }
-
-    .about-text p strong { color: var(--ink); font-weight: 500; }
-
-    .about-text a {
-      color: var(--accent2);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent2);
-      padding-bottom: 1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .about-text a:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* Sidebar blocks */
-    .about-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 2.2rem;
-    }
-
-    .sidebar-block h3 {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-
-    .sidebar-block ul { list-style: none; }
-
-    .sidebar-block li {
-      font-size: 0.93rem;
-      color: var(--ink-soft);
-      padding: 0.32rem 0;
-      border-bottom: 1px dashed var(--rule);
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .sidebar-block li::before {
-      content: '↳';
-      color: var(--accent);
-      font-size: 0.72rem;
-      flex-shrink: 0;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
     }
 
     /* ─── Publications ───────────────────────────────────── */
-    #publications {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    /* Keep the publication list aligned with the rest of the page. */
-    #publications .section-wrap {
-      max-width: 1200px;
-    }
-
-    #publications .section-header {
-      margin-bottom: 1.35rem;
-    }
-
-    .pub-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .pub-item {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr) auto;
-      gap: 1.4rem;
-      align-items: start;
-      padding: 1.9rem 0.75rem;
-      margin: 0 -0.75rem;
-      border-bottom: 1px solid var(--rule);
-      border-radius: var(--radius);
-      transition: background 0.18s ease;
-    }
-
-    .pub-item:first-child {
-      border-top: 1px solid var(--rule);
-    }
-
-    .pub-item:hover {
-      background: rgba(255, 255, 255, 0.38);
-    }
-
-    .pub-year {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      padding-top: 0.18rem;
-    }
-
-    .pub-main {
-      min-width: 0;
-    }
-
-    .pub-title {
-      font-family: var(--font-body);
-      font-size: 1.125rem;
-      font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: -0.006em;
-      color: var(--ink);
-      margin-bottom: 0.55rem;
-    }
-
-    .pub-authors {
-      font-size: 0.9375rem;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--ink-soft);
-    }
-
-    .pub-authors strong {
-      color: var(--accent2);
-      font-weight: 500;
-    }
-
-    .contrib-mark {
-      display: inline-block;
-      margin-left: 0.08em;
-      font-size: 0.75em;
-      font-weight: 600;
-      line-height: 0;
-      vertical-align: super;
-      color: inherit;
-    }
-
-    /* Venue is metadata, not a second badge. Keep it quiet. */
-    .pub-meta {
-      display: block;
-      margin-top: 0.45rem;
-      line-height: 1.5;
-    }
-
-    .pub-venue {
-      display: inline;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--ink-muted);
-      text-decoration: none;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      transition: color 0.18s ease;
-    }
-
-    .pub-venue:hover {
-      color: var(--accent2);
-    }
-
-    .venue-abbr {
-      font: inherit;
-      letter-spacing: 0;
-      color: inherit;
-    }
-
-    .pub-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.1rem;
-      margin-top: 0.65rem;
-    }
-
-    .pub-meta + .pub-links {
-      margin-top: 0.65rem;
-    }
-
-    .pub-link {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--accent2);
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0;
-      border-bottom: 1px solid #8399AD;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .pub-link:hover {
-      color: #17466E;
-      border-color: var(--accent2);
-    }
-
-    .pub-badge {
-      justify-self: end;
-      align-self: start;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-align: center;
-      min-width: 7.8rem;
-      padding: 0.25rem 0.55rem;
-      border: 1px solid;
-      border-radius: 2px;
-      white-space: nowrap;
-      margin-top: 0.08rem;
-    }
-
-    /* Compact status boxes with muted fills and distinct ink colors. */
-    .pub-badge.review {
-      background: #F5EEDD;
-      border-color: #CEB57C;
-      color: #7A4A08;
-    }
-
-    .pub-badge.accepted {
-      background: #EAF0F8;
-      border-color: #A3B5CF;
-      color: #254AA5;
-    }
-
-    .pub-badge.published {
-      background: #EAF2ED;
-      border-color: #A2B9AA;
-      color: #21603B;
-    }
-
-    .equal-contrib-note {
-      margin-top: 1.15rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      color: var(--ink-muted);
-      letter-spacing: 0;
-    }
-
-    @media (max-width: 768px) {
-      .pub-item {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0.7rem 1rem;
-        padding: 1.7rem 0;
-        margin: 0;
-      }
-
-      .pub-year { grid-column: 1; grid-row: 1; align-self: center; padding-top: 0; }
-
-      .pub-badge {
-        grid-column: 2;
-        grid-row: 1;
-        margin-top: 0;
-      }
-
-      .pub-main { grid-column: 1 / -1; grid-row: 2; }
-
-      .pub-title {
-        font-size: 1.0625rem;
-      }
-
-      .pub-authors {
-        font-size: 0.9375rem;
-      }
-
-      .pub-venue {
-        font-size: 1rem;
-      }
-    }
-
-    /* ─── Academic Activities ────────────────────────────── */
-    #academic {
-      background: var(--bg);
-    }
-
-    .activity-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 1.5rem;
-    }
-
-    .activity-card {
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 2rem;
-      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    .pub-list { list-style: none; counter-reset: pub; }
+    .pub {
       position: relative;
-      overflow: hidden;
+      padding: 0.9rem 0 1rem 2.4rem;
+      border-bottom: 1px solid var(--rule);
+      counter-increment: pub;
     }
-
-    .activity-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 0;
-      background: var(--accent);
-      transition: height 0.3s ease;
-      border-radius: 0 0 2px 2px;
-    }
-
-    .activity-card:hover {
-      border-color: var(--rule);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .activity-card:hover::before { height: 100%; }
-
-    .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 1.1rem;
-      display: block;
-    }
-
-    .activity-card h3 {
-      font-family: var(--font-body);
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-      line-height: 1.5;
-    }
-
-    /* Award list */
-    .award-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .award-list li {
-      font-size: 0.93rem;
-      color: var(--ink-soft);
-      line-height: 1.65;
-      padding-bottom: 1rem;
-      border-bottom: 1px dashed var(--rule);
-    }
-
-    .award-list li:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .award-list li strong {
-      font-family: 'DM Mono', monospace;
+    .pub:last-child { border-bottom: none; }
+    .pub::before {
+      content: "[" counter(pub) "]";
+      position: absolute; left: 0; top: 0.95rem;
+      font-family: var(--sans);
       font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-      display: block;
-      margin-bottom: 0.15rem;
+      color: var(--muted);
     }
-
-    .award-label {
-      font-weight: 500;
+    .pub-title {
+      font-weight: 600;
+      line-height: 1.4;
       color: var(--ink);
-      display: block;
     }
-
-    .award-desc {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-top: 0.1rem;
+    .pub-authors { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.15rem; }
+    .pub-authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    .pub-venue { margin-top: 0.1rem; font-size: 0.98rem; }
+    .pub-venue em { color: var(--ink); }
+    .pub-venue .year { color: var(--muted); }
+    .status {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.08rem 0.45rem;
+      border-radius: 3px;
+      margin-left: 0.35rem;
+      vertical-align: 0.12em;
     }
-
-    /* TA list */
-    .ta-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
+    .status.published { background: #E6F2EA; color: #1E6B3E; }
+    .status.accepted  { background: #E7EEF8; color: #1F4C9A; }
+    .status.review    { background: #F6EEDC; color: #7A4C0B; }
+    .pub-links {
+      margin-top: 0.35rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
     }
+    .pub-links a {
+      padding: 0.1rem 0.5rem;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--accent);
+    }
+    .pub-links a:hover { border-color: var(--accent); text-decoration: none; }
+    sup.eq { font-size: 0.7em; line-height: 0; }
+    .note { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; }
 
-    .ta-list li {
-      font-size: 0.93rem;
-      color: var(--ink-soft);
-      padding: 0.55rem 0;
-      border-bottom: 1px dashed var(--rule);
+    /* ─── Simple dated lists (awards, teaching) ──────────── */
+    .dated { list-style: none; }
+    .dated li {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.25rem;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: 0.45rem 0;
     }
-
-    .ta-list li:last-child { border-bottom: none; }
-
-    .ta-list .ta-term {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
+    .dated .when {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 0.12rem;
+      font-variant-numeric: tabular-nums;
     }
+    .dated .what { color: var(--ink); }
+    .dated .sub { display: block; color: var(--muted); font-size: 0.93rem; }
 
-    .course-title-link {
-      color: var(--accent2);
-      text-underline-offset: 0.2em;
+    h3 {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 1.1rem 0 0.3rem;
     }
+    h3:first-of-type { margin-top: 0; }
 
-    .course-title-link:hover { color: var(--accent); }
+    .skills { color: var(--ink-soft); }
 
     /* ─── Footer ─────────────────────────────────────────── */
     footer {
+      margin-top: 3rem;
       border-top: 1px solid var(--rule);
-      background: var(--bg-alt);
-      padding: 2.2rem 3rem;
+      padding: 1.5rem 0 2.5rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    footer p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-    }
-
-    .social-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
-
-    .social-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .social-links a:hover { color: var(--accent); }
-
-
-    a:focus-visible {
-      outline: 2px solid var(--accent2);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    /* ─── Scroll Reveal ──────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ─── Animations ─────────────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 
     /* ─── Responsive ─────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; gap: 3rem; }
-      .hero-card { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 0.6rem 1.25rem; flex-wrap: wrap; gap: 0.2rem 1rem; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
-      .nav-links a { font-size: 0.75rem; }
-      .hero { min-height: auto; padding: 9rem 1.5rem 4rem; }
-      .hero-eyebrow { line-height: 1.8; }
-      .section-wrap { padding: 4rem 1.5rem; }
-      .section-header { gap: 0.75rem; margin-bottom: 2rem; }
-      footer { padding: 2rem 1.5rem; }
-      .activity-grid { grid-template-columns: 1fr; }
-      .activity-card { padding: 1.5rem; }
-      .sidebar-block a { overflow-wrap: anywhere; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+    @media (max-width: 680px) {
+      .profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
+      .profile img { width: 150px; }
+      h1 { font-size: 1.9rem; }
+      .nav-links { gap: 1rem; }
+      .nav-name { display: none; }
+      nav .wrap { justify-content: center; }
+      .dated li { grid-template-columns: 1fr; gap: 0; }
+      .pub { padding-left: 2rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ═══ NAV ═══════════════════════════════════════════════ -->
 <nav>
-  <a href="#" class="nav-logo">S·C Lee</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#publications">Research</a></li>
-    <li><a href="#academic">Activities</a></li>
-    <li><a href="mailto:statchan1106@kaist.ac.kr">Contact</a></li>
-  </ul>
+  <div class="wrap">
+    <a href="#" class="nav-name">Seongchan Lee</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#awards">Awards</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- ═══ HERO ══════════════════════════════════════════════ -->
-<div class="hero">
-  <div class="hero-card">
-    <div class="photo-frame">
-      <img src="portrait-2026-10.jpg" alt="Seongchan Lee" width="3031" height="4041">
-    </div>
-  </div>
+<main class="wrap">
 
-  <div class="hero-text">
-    <p class="hero-eyebrow">Graduate Researcher · KAIST Mathematical Sciences</p>
-    <h1>Seongchan<br><em>Lee</em></h1>
-    <p class="hero-desc">
-      I study the mathematical foundations of statistical inference and machine learning, with particular interests in hypothesis testing, kernel methods, and conformal inference. My work aims to connect rigorous theory with practical applications.
-    </p>
-    <div class="hero-actions">
-      <a href="#publications" class="btn btn-primary">View Research</a>
-      <a href="mailto:statchan1106@kaist.ac.kr" class="btn btn-outline">Contact</a>
-    </div>
-  </div>
-
-</div>
-
-<!-- ═══ ABOUT ═════════════════════════════════════════════ -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <span class="section-num">01 —</span>
-      <h2>About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
+  <!-- ═══ PROFILE ═══════════════════════════════════════ -->
+  <header class="profile" id="about">
+    <img src="portrait-2026-10.jpg" alt="Portrait of Seongchan Lee" width="3031" height="4041">
+    <div>
+      <h1>Seongchan Lee</h1>
+      <p class="position">
+        Graduate Student · <span class="affil">Department of Mathematical Sciences, KAIST</span><br>
+        Advisor: <a href="https://ilmunk.github.io/index.html" target="_blank" rel="noopener noreferrer">Ilmun Kim</a>
+      </p>
+      <div class="bio">
         <p>
-          I am a graduate student in the Department of Mathematical Sciences at KAIST,
-          working with my advisor, <a href="https://ilmunk.github.io/index.html" target="_blank" rel="noopener noreferrer">Ilmun Kim</a>.
+          I study the mathematical foundations of statistical inference and machine learning,
+          with particular interests in hypothesis testing, kernel methods, and conformal inference.
+          My work aims to connect rigorous theory with practical applications.
+        </p>
+        <p>
           I transferred to KAIST from the Department of Statistics and Data Science at Yonsei University.
         </p>
-        <p>
-          My research interests include <strong>hypothesis testing</strong>,
-          <strong>kernel methods</strong>, <strong>conformal inference</strong>,
-          and distribution-free statistical inference.
-        </p>
       </div>
-      <div class="about-sidebar reveal">
-        <div class="sidebar-block">
-          <h3>Research Interests</h3>
-          <ul>
-            <li>Hypothesis Testing</li>
-            <li>Kernel Methods</li>
-            <li>Conformal Inference</li>
-            <li>Causal Inference</li>
-            <li>Statistical Learning Theory</li>
-          </ul>
-        </div>
-        <div class="sidebar-block">
-          <h3>Skills</h3>
-          <ul>
-            <li>R / Python</li>
-            <li>LaTeX / Academic Writing</li>
-            <li>Lean / Formal Verification</li>
-          </ul>
-        </div>
-        <div class="sidebar-block">
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:statchan1106@kaist.ac.kr" style="color:var(--accent2); text-decoration:none; border-bottom:1px solid var(--accent2); padding-bottom:1px;">statchan1106 (AT) kaist (DOT) ac (DOT) kr</a></li>
-          </ul>
-        </div>
+      <div class="profile-links">
+        <a href="mailto:statchan1106@kaist.ac.kr">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+          Email
+        </a>
+        <a href="https://scholar.google.com/citations?user=0SjzmrQAAAAJ" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.9A7 7 0 0 1 12 10a7 7 0 0 1 7.16 3.4L24 9.5 12 0z"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://github.com/statchan1106" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
       </div>
+      <p class="email-line">statchan1106 (AT) kaist (DOT) ac (DOT) kr</p>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- ═══ PUBLICATIONS ══════════════════════════════════════ -->
-<section id="publications">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <span class="section-num">02 —</span>
-      <h2>Publications</h2>
-    </div>
+  <!-- ═══ RESEARCH INTERESTS ════════════════════════════ -->
+  <section>
+    <h2>Research Interests</h2>
+    <ul class="interests">
+      <li>Hypothesis Testing</li>
+      <li>Kernel Methods</li>
+      <li>Conformal Inference</li>
+      <li>Distribution-free Inference</li>
+      <li>Causal Inference</li>
+      <li>Statistical Learning Theory</li>
+    </ul>
+  </section>
+
+  <!-- ═══ PUBLICATIONS ═════════════════════════════════ -->
+  <section id="publications">
+    <h2>Publications &amp; Preprints</h2>
 
     <!--
-      Add a paper by copying one .pub-item block.
-      Status classes:
-        review      = Under Review
-        accepted    = Accepted
-        published   = Published
+      Add a paper by copying one <li class="pub"> block.
+      Status classes: published | accepted | review
+      Mark yourself with <span class="me">Seongchan Lee</span>.
     -->
+    <ol class="pub-list">
 
-<div class="pub-list">
+      <li class="pub">
+        <div class="pub-title">General Frameworks for Conditional Two-Sample Testing</div>
+        <div class="pub-authors"><span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Suman Cha<sup class="eq">*</sup>, Ilmun Kim</div>
+        <div class="pub-venue"><em>Biometrika</em>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2410.16636" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://academic.oup.com/biomet/advance-article/doi/10.1093/biomet/asag062/9002861" target="_blank" rel="noopener noreferrer">Journal</a>
+          <a href="https://github.com/suman-cha/Cond2ST" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
 
-  <!-- FUSE -->
-  <div class="pub-item reveal">
-    <div class="pub-year">2026</div>
+      <li class="pub">
+        <div class="pub-title">More Permutations Do Not Always Increase Power: Non-monotonicity in Monte Carlo Permutation Tests</div>
+        <div class="pub-authors">Suman Cha<sup class="eq">*</sup>, <span class="me">Seongchan Lee<sup class="eq">*</sup></span>, Antonin Schrab, Ilmun Kim</div>
+        <div class="pub-venue"><em>Statistical Science</em>, <span class="year">2026</span><span class="status accepted">Accepted</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2605.03886" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://github.com/suman-cha/mc-perm-power" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
 
-    <div class="pub-main">
-      <div class="pub-title">
-        FUSE: Feature-Wise Unified Specialization with Cross-Column Exchange for Mixed-Type Tabular Flow Matching
-      </div>
+      <li class="pub">
+        <div class="pub-title">A Sharper Hoeffding Bound for Weighted Sums of Exchangeable Random Variables</div>
+        <div class="pub-authors"><span class="me">Seongchan Lee</span>, Ilmun Kim</div>
+        <div class="pub-venue"><em>Electronic Communications in Probability</em>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2608.04900" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/A-sharper-Hoeffding-bound-for-weighted-sums-of-exchangeable-random/10.1214/26-ECP818.full" target="_blank" rel="noopener noreferrer">Journal</a>
+          <a href="https://statchan1106.github.io/exchangeable-hoeffding-lean/index.html" target="_blank" rel="noopener noreferrer">Lean Formalization</a>
+        </div>
+      </li>
 
-      <div class="pub-authors">
-        Suman Cha, <strong>Seongchan Lee</strong>, Dohyun Ko, Hyunjoong Kim
-      </div>
+      <li class="pub">
+        <div class="pub-title">Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses</div>
+        <div class="pub-authors">Kangjun Noh, <span class="me">Seongchan Lee</span>, Ilmun Kim, Kyungwoo Song</div>
+        <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, <span class="year">2026</span><span class="status published">Published</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2602.01285" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://github.com/MLAI-Yonsei/MACI" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
 
-      <div class="pub-links">
-        <a href="https://arxiv.org/pdf/2608.07294"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Paper
-        </a>
+      <li class="pub">
+        <div class="pub-title">FUSE: Feature-Wise Unified Specialization with Cross-Column Exchange for Mixed-Type Tabular Flow Matching</div>
+        <div class="pub-authors">Suman Cha, <span class="me">Seongchan Lee</span>, Dohyun Ko, Hyunjoong Kim</div>
+        <div class="pub-venue"><em>Preprint</em>, <span class="year">2026</span><span class="status review">Under Review</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2608.07294" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://github.com/suman-cha/FUSE" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </li>
 
-        <a href="https://github.com/suman-cha/FUSE"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Code
-        </a>
-      </div>
-    </div>
+    </ol>
+    <p class="note"><sup class="eq">*</sup> Equal contribution</p>
+  </section>
 
-    <span class="pub-badge review">Under Review</span>
-  </div>
+  <!-- ═══ TEACHING ═════════════════════════════════════ -->
+  <section id="teaching">
+    <h2>Teaching</h2>
 
+    <h3>Teaching Assistant, KAIST</h3>
+    <ul class="dated">
+      <li><span class="when">26S · 26F</span><span class="what">Probability and Statistics</span></li>
+      <li><span class="when">26F</span><span class="what"><a href="https://statchan1106.github.io/mas110-practice-sessions/" target="_blank" rel="noopener noreferrer">Linear Algebra for Data Science</a></span></li>
+    </ul>
 
-  <!-- Exchangeable Hoeffding -->
-  <div class="pub-item reveal">
-    <div class="pub-year">2026</div>
+    <h3>Teaching Assistant, Yonsei University</h3>
+    <ul class="dated">
+      <li><span class="when">23S · 24S · 25S</span><span class="what">Graduate Mathematical Statistics I</span></li>
+      <li><span class="when">25F</span><span class="what">Mathematical Statistics I</span></li>
+      <li><span class="when">22F · 23F · 24F</span><span class="what">Mathematical Statistics II</span></li>
+      <li><span class="when">22S</span><span class="what">Time Series Analysis</span></li>
+      <li><span class="when">22Su · 22Wi</span><span class="what">Introduction to Statistics</span></li>
+    </ul>
+  </section>
 
-    <div class="pub-main">
-      <div class="pub-title">
-        A Sharper Hoeffding Bound for Weighted Sums of Exchangeable Random Variables
-      </div>
+  <!-- ═══ AWARDS ═══════════════════════════════════════ -->
+  <section id="awards">
+    <h2>Awards &amp; Honors</h2>
+    <ul class="dated">
+      <li><span class="when">2026</span><span class="what">Outstanding Teaching Assistant Award<span class="sub">Spring 2026 — Department of Mathematical Sciences, KAIST</span></span></li>
+      <li><span class="when">2024</span><span class="what">3rd Prize, BK Winter Conference<span class="sub">Yonsei Statistics and Data Science</span></span></li>
+      <li><span class="when">2024</span><span class="what">3rd Prize, Korean Statistical Society Winter Conference</span></li>
+      <li><span class="when">2022</span><span class="what">Grand Prize, Yonsei Big Data Analysis Competition<span class="sub">Credit evaluation model — data analysis, modeling &amp; presentation</span></span></li>
+    </ul>
+  </section>
 
-      <div class="pub-authors">
-        <strong>Seongchan Lee</strong>, Ilmun Kim
-      </div>
+  <!-- ═══ SKILLS ═══════════════════════════════════════ -->
+  <section>
+    <h2>Skills</h2>
+    <p class="skills">R, Python · LaTeX &amp; academic writing · Lean (formal verification)</p>
+  </section>
 
-    <div class="pub-meta">
-      <a href="https://imstat.org/journals-and-publications/electronic-communications-in-probability/"
-         class="pub-venue"
-         target="_blank"
-         rel="noopener noreferrer">
-        Electronic Communications in Probability <span class="venue-abbr">(ECP)</span>
-      </a>
-    </div>
+</main>
 
-      <div class="pub-links">
-        <a href="https://arxiv.org/pdf/2608.04900"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Paper
-        </a>
-
-        <a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/A-sharper-Hoeffding-bound-for-weighted-sums-of-exchangeable-random/10.1214/26-ECP818.full"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Journal
-        </a>
-
-        <a href="https://statchan1106.github.io/exchangeable-hoeffding-lean/index.html"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Lean Project
-        </a>
-      </div>
-    </div>
-
-    <span class="pub-badge published">Published</span>
-  </div>
-
-
-  <!-- Monte Carlo Permutation Tests -->
-  <div class="pub-item reveal">
-    <div class="pub-year">2026</div>
-
-    <div class="pub-main">
-      <div class="pub-title">
-        More Permutations Do Not Always Increase Power: Non-monotonicity in Monte Carlo Permutation Tests
-      </div>
-
-      <div class="pub-authors">
-        Suman Cha<sup class="contrib-mark" aria-label="equal contribution">*</sup>,
-        <strong>Seongchan Lee<sup class="contrib-mark" aria-label="equal contribution">*</sup></strong>,
-        Antonin Schrab, Ilmun Kim
-      </div>
-
-      <div class="pub-meta">
-        <a href="https://imstat.org/journals-and-publications/statistical-science/"
-           class="pub-venue"
-           target="_blank"
-           rel="noopener noreferrer">
-          Statistical Science
-        </a>
-      </div>
-
-      <div class="pub-links">
-        <a href="https://arxiv.org/pdf/2605.03886"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Paper
-        </a>
-
-        <a href="https://github.com/suman-cha/mc-perm-power"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Code
-        </a>
-      </div>
-    </div>
-
-    <span class="pub-badge accepted">Accepted</span>
-  </div>
-
-
-  <!-- MACI -->
-  <div class="pub-item reveal">
-    <div class="pub-year">2026</div>
-
-    <div class="pub-main">
-      <div class="pub-title">
-        Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses
-      </div>
-
-      <div class="pub-authors">
-        Kangjun Noh, <strong>Seongchan Lee</strong>, Ilmun Kim, Kyungwoo Song
-      </div>
-
-      <div class="pub-meta">
-        <a href="https://iclr.cc/Conferences/2026"
-           class="pub-venue"
-           target="_blank"
-           rel="noopener noreferrer">
-          International Conference on Learning Representations <span class="venue-abbr">(ICLR)</span>
-        </a>
-      </div>
-
-      <div class="pub-links">
-        <a href="https://arxiv.org/pdf/2602.01285"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Paper
-        </a>
-
-        <a href="https://github.com/MLAI-Yonsei/MACI"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Code
-        </a>
-      </div>
-    </div>
-
-    <span class="pub-badge published">Published</span>
-  </div>
-
-
-  <!-- Conditional Two-Sample Testing -->
-  <div class="pub-item reveal">
-    <div class="pub-year">2026</div>
-
-    <div class="pub-main">
-      <div class="pub-title">
-        General Frameworks for Conditional Two-Sample Testing
-      </div>
-
-      <div class="pub-authors">
-        <strong>Seongchan Lee<sup class="contrib-mark" aria-label="equal contribution">*</sup></strong>,
-        Suman Cha<sup class="contrib-mark" aria-label="equal contribution">*</sup>, Ilmun Kim
-      </div>
-
-    <div class="pub-meta">
-      <a href="https://academic.oup.com/biomet"
-         class="pub-venue"
-         target="_blank"
-         rel="noopener noreferrer">
-        Biometrika
-      </a>
-    </div>
-
-
-      <div class="pub-links">
-        <a href="https://arxiv.org/pdf/2410.16636"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Paper
-        </a>
-
-        <a href="https://academic.oup.com/biomet/advance-article/doi/10.1093/biomet/asag062/9002861"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Journal
-        </a>
-
-        <a href="https://github.com/suman-cha/Cond2ST"
-           class="pub-link"
-           target="_blank"
-           rel="noopener noreferrer">
-          Code
-        </a>
-      </div>
-    </div>
-
-    <span class="pub-badge published">Published</span>
-  </div>
-
-</div>
-
-<p class="equal-contrib-note">
-  <span class="contrib-mark" aria-hidden="true">*</span> Equal contribution
-</p>
-  </div>
-</section>
-
-<!-- ═══ ACADEMIC ACTIVITIES ══════════════════════════════ -->
-<section id="academic">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <span class="section-num">03 —</span>
-      <h2>Academic Activities</h2>
-    </div>
-
-    <div class="activity-grid">
-
-    <!-- Awards -->
-    <div class="activity-card reveal">
-      <span class="card-icon">🏆</span>
-      <h3>Awards</h3>
-      <ul class="award-list">
-    
-    <li>
-      <strong>2026</strong>
-      <span class="award-label">Outstanding Teaching Assistant Award</span>
-      <span class="award-desc">Spring 2026 — Department of Mathematical Sciences, KAIST</span>
-    </li>
-    
-        <li>
-          <strong>2024</strong>
-          <span class="award-label">BK Winter Conference — 3rd Prize</span>
-          <span class="award-desc">Yonsei Statistics and Data Science</span>
-        </li>
-    
-        <li>
-          <strong>2024</strong>
-          <span class="award-label">Korean Statistical Society Winter Conference — 3rd Prize</span>
-        </li>
-    
-        <li>
-          <strong>2022</strong>
-          <span class="award-label">Yonsei Big Data Analysis Competition — Grand Prize</span>
-          <span class="award-desc">Credit evaluation model — data analysis, modeling &amp; presentation</span>
-        </li>
-    
-      </ul>
-    </div>
-
-      <!-- TA Yonsei -->
-      <div class="activity-card reveal">
-        <span class="card-icon">🎓</span>
-        <h3>Teaching Assistant @ Yonsei University</h3>
-        <ul class="ta-list">
-          <li>
-            Introduction to Statistics
-            <span class="ta-term">22Su · 22Wi</span>
-          </li>
-          <li>
-            Time Series Analysis
-            <span class="ta-term">22S</span>
-          </li>
-          <li>
-            Mathematical Statistics I
-            <span class="ta-term">25F</span>
-          </li>
-          <li>
-            Mathematical Statistics II
-            <span class="ta-term">22F · 23F · 24F</span>
-          </li>
-          <li>
-            Graduate Mathematical Statistics I
-            <span class="ta-term">23S · 24S · 25S</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- TA KAIST -->
-      <div class="activity-card reveal">
-        <span class="card-icon">📚</span>
-        <h3>Teaching Assistant @ KAIST</h3>
-        <ul class="ta-list">
-          <li>
-            Probability and Statistics
-            <span class="ta-term">26S · 26F</span>
-          </li>
-          <li>
-            <a href="https://statchan1106.github.io/mas110-practice-sessions/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="course-title-link">
-              Linear Algebra for Data Science
-            </a>
-            <span class="ta-term">26F</span>
-          </li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ════════════════════════════════════════════ -->
 <footer>
-  <div class="footer-inner">
-    <p>© 2026 Seongchan Lee · Built with HTML &amp; CSS</p>
-    <div class="social-links">
-      <a href="https://github.com/statchan1106" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=0SjzmrQAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-      <a href="mailto:statchan1106@kaist.ac.kr">Email</a>
-    </div>
+  <div class="wrap">
+    <span>© 2026 Seongchan Lee</span>
+    <span>Last updated: December 2026</span>
   </div>
 </footer>
 
-<!-- ═══ SCRIPTS ═══════════════════════════════════════════ -->
 <script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        entry.target.style.transitionDelay = `${i * 0.05}s`;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Active nav highlight on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 220) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-    });
-  });
+  // Highlight current section in nav
+  const sections = document.querySelectorAll('#about, section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }, { passive: true });
 </script>
 
 </body>
