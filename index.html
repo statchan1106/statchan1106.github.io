@@ -8,7 +8,7 @@
   <meta name="description" content="Seongchan Lee — graduate researcher in statistics, statistical inference, and machine learning at KAIST." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&amp;display=swap" rel="stylesheet"/>
   <style>
     /* ─── Tokens ─────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,9 +22,10 @@
       --rule:     #E3E6EA;
       --accent:   #0B4F8A;   /* deep academic blue */
       --accent-h: #083A66;
-      --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
-      --sans:  'Inter', system-ui, -apple-system, sans-serif;
-      --w: 880px;
+      --serif: 'Inter', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+      --sans:  'Inter', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+      --w: 1120px;
+      --accent-soft: #E8F0F8;
     }
 
 
@@ -34,8 +35,9 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 1.0625rem;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.7;
+      font-feature-settings: 'cv11', 'ss01';
       -webkit-font-smoothing: antialiased;
     }
 
@@ -75,13 +77,13 @@
     /* ─── Profile header ─────────────────────────────────── */
     .profile {
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 2.5rem;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 3rem;
       align-items: start;
       padding: 3.5rem 0 2.5rem;
     }
     .profile img {
-      width: 260px;
+      width: 280px;
       height: auto;
       aspect-ratio: 3 / 4;
       object-fit: cover;
@@ -91,8 +93,9 @@
       background: var(--bg-soft);
     }
     h1 {
-      font-size: 2.25rem;
-      font-weight: 600;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--ink);
       line-height: 1.15;
       letter-spacing: -0.01em;
       margin-bottom: 0.15rem;
@@ -113,7 +116,7 @@
       margin-bottom: 1rem;
     }
     .position .affil { color: var(--ink); font-weight: 500; }
-    .profile .bio p { margin-bottom: 0.8rem; color: var(--ink-soft); }
+    .profile .bio p { margin-bottom: 0.8rem; color: var(--ink-soft); max-width: 72ch; }
     .profile .bio p:last-child { margin-bottom: 0; }
 
     .profile-links {
@@ -143,12 +146,21 @@
     /* ─── Sections ───────────────────────────────────────── */
     section { padding: 2rem 0 1rem; }
     h2 {
-      font-size: 1.45rem;
-      font-weight: 600;
-      letter-spacing: -0.005em;
-      padding-bottom: 0.4rem;
-      margin-bottom: 1.2rem;
+      position: relative;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.3rem;
       border-bottom: 1px solid var(--rule);
+    }
+    h2::after {
+      content: '';
+      position: absolute; left: 0; bottom: -1px;
+      width: 2.5rem; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
     }
 
     .interests {
@@ -158,10 +170,11 @@
       font-size: 0.85rem;
     }
     .interests li {
-      background: var(--bg-soft);
-      border: 1px solid var(--rule);
-      color: var(--ink-soft);
-      padding: 0.25rem 0.7rem;
+      background: var(--accent-soft);
+      border: 1px solid #CFDDEB;
+      color: var(--accent);
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
       border-radius: 4px;
     }
 
@@ -182,13 +195,14 @@
       color: var(--muted);
     }
     .pub-title {
+      font-size: 1.05rem;
       font-weight: 600;
       line-height: 1.4;
       color: var(--ink);
     }
-    .pub-authors { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.15rem; }
+    .pub-authors { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.2rem; }
     .pub-authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-    .pub-venue { margin-top: 0.1rem; font-size: 0.98rem; }
+    .pub-venue { margin-top: 0.1rem; font-size: 0.95rem; }
     .pub-venue em { color: var(--ink); }
     .pub-venue a.venue em { color: inherit; }
     .pub-venue a.venue { color: var(--ink); }
@@ -241,7 +255,7 @@
       font-variant-numeric: tabular-nums;
     }
     .dated .what { color: var(--ink); }
-    .dated .sub { display: block; color: var(--muted); font-size: 0.93rem; }
+    .dated .sub { display: block; color: var(--muted); font-size: 0.9rem; }
 
     h3 {
       font-family: var(--sans);
@@ -249,8 +263,8 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 1.1rem 0 0.3rem;
+      color: var(--accent);
+      margin: 1.3rem 0 0.4rem;
     }
     h3:first-of-type { margin-top: 0; }
 
