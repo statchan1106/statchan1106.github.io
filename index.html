@@ -286,9 +286,9 @@
       .profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
       .profile img { width: 200px; }
       h1 { font-size: 1.9rem; }
-      .nav-links { gap: 1rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 0 0.75rem; }
       .nav-name { display: none; }
-      nav .wrap { justify-content: center; }
+      nav .wrap { justify-content: center; min-height: 3.5rem; height: auto; padding-inline: 0.75rem; }
       .dated li { grid-template-columns: 1fr; gap: 0; }
       .pub { padding-left: 2rem; }
     }
@@ -302,6 +302,7 @@
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#talks">Talks</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#awards">Awards</a></li>
       <li><a href="#service">Service</a></li>
@@ -428,9 +429,9 @@
     <p class="note"><sup class="eq">*</sup> Equal contribution</p>
   </section>
 
-  <!-- ═══ ORAL PRESENTATIONS ════════════════════════════ -->
+  <!-- ═══ TALKS ════════════════════════════════════════ -->
   <section id="talks">
-    <h2>Oral Presentations</h2>
+    <h2>Talks</h2>
     <ul class="dated" role="list">
       <li>
         <span class="when">2026</span>
