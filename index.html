@@ -75,30 +75,38 @@
     .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
 
     /* ─── Profile header ─────────────────────────────────── */
+    .hero {
+      background:
+        radial-gradient(900px 340px at 85% 0%, #EAF2FA 0%, transparent 70%),
+        linear-gradient(180deg, #F7F9FC 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--rule);
+    }
     .profile {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 3rem;
-      align-items: start;
-      padding: 3.5rem 0 2.5rem;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 3.25rem;
+      align-items: center;
+      padding: 3.5rem 1.5rem 3rem;
     }
     .profile img {
-      width: 280px;
+      width: 260px;
       height: auto;
       aspect-ratio: 3 / 4;
       object-fit: cover;
       object-position: 50% 30%;
-      border-radius: 6px;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 32px -12px rgba(16,24,40,.25);
+      border: 4px solid #fff;
       display: block;
       background: var(--bg-soft);
     }
     h1 {
-      font-size: 2.4rem;
+      font-size: 2.6rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.15rem;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.4rem;
     }
     .name-ko {
       font-family: var(--sans);
@@ -115,7 +123,7 @@
       line-height: 1.55;
       margin-bottom: 1rem;
     }
-    .position .affil { color: var(--ink); font-weight: 500; }
+    .position .affil { color: var(--accent); font-weight: 600; }
     .profile .bio p { margin-bottom: 0.8rem; color: var(--ink-soft); max-width: 72ch; }
     .profile .bio p:last-child { margin-bottom: 0; }
 
@@ -130,10 +138,13 @@
       padding: 0.32rem 0.75rem;
       border: 1px solid var(--rule);
       border-radius: 999px;
+      background: #fff;
       color: var(--ink-soft);
-      transition: border-color .15s, color .15s;
+      transition: border-color .15s, color .15s, background .15s;
     }
     .profile-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .profile-links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .profile-links a.primary:hover { background: var(--accent-h); color: #fff; }
     .profile-links svg { width: 14px; height: 14px; fill: currentColor; }
 
     .email-line {
@@ -144,7 +155,9 @@
     }
 
     /* ─── Sections ───────────────────────────────────────── */
-    section { padding: 2rem 0 1rem; }
+    section { padding: 2.75rem 0 0.5rem; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
+    .two-col > section { min-width: 0; }
     h2 {
       position: relative;
       font-size: 1.4rem;
@@ -163,36 +176,54 @@
       border-radius: 2px;
     }
 
+    .hero .interests-label {
+      font-family: var(--sans);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.3rem 0 0.5rem;
+    }
     .interests {
-      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
       list-style: none;
       font-family: var(--sans);
       font-size: 0.85rem;
     }
     .interests li {
-      background: var(--accent-soft);
+      background: #fff;
       border: 1px solid #CFDDEB;
       color: var(--accent);
       font-weight: 500;
-      padding: 0.25rem 0.75rem;
-      border-radius: 4px;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
     }
 
     /* ─── Publications ───────────────────────────────────── */
-    .pub-list { list-style: none; counter-reset: pub; }
+    .pub-list { list-style: none; counter-reset: pub var(--pub-start, 6); }
     .pub {
       position: relative;
-      padding: 0.9rem 0 1rem 2.4rem;
+      padding: 1.1rem 0.9rem 1.15rem 3.4rem;
+      margin: 0 -0.9rem;
+      border-radius: 10px;
       border-bottom: 1px solid var(--rule);
-      counter-increment: pub;
+      transition: background .15s;
+      counter-increment: pub -1;
     }
     .pub:last-child { border-bottom: none; }
+    .pub:hover { background: var(--bg-soft); }
     .pub::before {
-      content: "[" counter(pub) "]";
-      position: absolute; left: 0; top: 0.95rem;
+      content: counter(pub);
+      position: absolute; left: 0.9rem; top: 1.15rem;
+      width: 1.75rem; height: 1.75rem;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-family: var(--sans);
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
     .pub-title {
       font-size: 1.05rem;
@@ -230,12 +261,14 @@
       display: flex; flex-wrap: wrap; gap: 0.35rem;
     }
     .pub-links a {
-      padding: 0.1rem 0.5rem;
+      padding: 0.12rem 0.6rem;
       border: 1px solid var(--rule);
-      border-radius: 3px;
+      border-radius: 999px;
+      background: #fff;
       color: var(--accent);
+      font-weight: 500;
     }
-    .pub-links a:hover { border-color: var(--accent); text-decoration: none; }
+    .pub-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
     sup.eq { font-size: 0.7em; line-height: 0; }
     .note { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; }
 
@@ -256,6 +289,10 @@
     }
     .dated .what { color: var(--ink); }
     .dated .sub { display: block; color: var(--muted); font-size: 0.9rem; }
+    #awards .dated li, #service .dated li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    #talks .dated .sub { color: var(--ink-soft); font-style: italic; }
+    #talks .dated li, #awards .dated li { border-bottom: 1px solid var(--rule); padding: 0.7rem 0; }
+    #talks .dated li:last-child, #awards .dated li:last-child { border-bottom: none; }
 
     h3 {
       font-family: var(--sans);
@@ -282,15 +319,20 @@
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 
     /* ─── Responsive ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
     @media (max-width: 680px) {
-      .profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
+      .profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; align-items: start; }
+      #awards .dated li, #service .dated li { grid-template-columns: 1fr; }
       .profile img { width: 200px; }
       h1 { font-size: 1.9rem; }
       .nav-links { flex-wrap: wrap; justify-content: center; gap: 0 0.75rem; }
       .nav-name { display: none; }
       nav .wrap { justify-content: center; min-height: 3.5rem; height: auto; padding-inline: 0.75rem; }
       .dated li { grid-template-columns: 1fr; gap: 0; }
-      .pub { padding-left: 2rem; }
+      .pub { padding-left: 3rem; padding-right: 0.5rem; margin: 0 -0.5rem; }
+      .pub::before { left: 0.5rem; }
     }
   </style>
 </head>
@@ -310,10 +352,9 @@
   </div>
 </nav>
 
-<main class="wrap">
-
+<div class="hero">
   <!-- ═══ PROFILE ═══════════════════════════════════════ -->
-  <header class="profile" id="about">
+  <header class="profile wrap" id="about">
     <img src="portrait-2026-10.jpg" alt="Portrait of Seongchan Lee" width="3031" height="4041">
     <div>
       <h1>Seongchan Lee</h1>
@@ -332,7 +373,7 @@
         </p>
       </div>
       <div class="profile-links">
-        <a href="mailto:statchan1106@kaist.ac.kr">
+        <a class="primary" href="mailto:statchan1106@kaist.ac.kr">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
           Email
         </a>
@@ -346,22 +387,22 @@
         </a>
       </div>
       <p class="email-line">statchan1106 (AT) kaist (DOT) ac (DOT) kr</p>
+      <p class="interests-label">Research Interests</p>
+      <ul class="interests">
+        <li>Hypothesis Testing</li>
+        <li>Kernel Methods</li>
+        <li>Conformal Inference</li>
+        <li>Distribution-free Inference</li>
+        <li>Causal Inference</li>
+        <li>Statistical Learning Theory</li>
+        <li>LLM Evaluation</li>
+      </ul>
     </div>
   </header>
+</div>
 
-  <!-- ═══ RESEARCH INTERESTS ════════════════════════════ -->
-  <section>
-    <h2>Research Interests</h2>
-    <ul class="interests">
-      <li>Hypothesis Testing</li>
-      <li>Kernel Methods</li>
-      <li>Conformal Inference</li>
-      <li>Distribution-free Inference</li>
-      <li>Causal Inference</li>
-      <li>Statistical Learning Theory</li>
-      <li>LLM Evaluation</li>
-    </ul>
-  </section>
+<main class="wrap">
+
 
   <!-- ═══ PUBLICATIONS ═════════════════════════════════ -->
   <section id="publications">
@@ -371,8 +412,9 @@
       Add a paper by copying one <li class="pub"> block.
       Status classes: published | accepted | review
       Mark yourself with <span class="me">Seongchan Lee</span>.
+      Numbering counts down automatically (oldest paper = [1]).
     -->
-    <ol class="pub-list">
+    <ol class="pub-list" reversed>
 
       <li class="pub">
         <div class="pub-title">FUSE: Feature-Wise Unified Specialization with Cross-Column Exchange for Mixed-Type Tabular Flow Matching</div>
@@ -456,6 +498,7 @@
     </ul>
   </section>
 
+  <div class="two-col">
   <!-- ═══ TEACHING ═════════════════════════════════════ -->
   <section id="teaching">
     <h2>Teaching</h2>
@@ -487,6 +530,9 @@
     </ul>
   </section>
 
+  </div>
+
+  <div class="two-col">
   <!-- ═══ SERVICE ══════════════════════════════════════ -->
   <section id="service">
     <h2>Service</h2>
@@ -502,6 +548,8 @@
     <p class="skills">R, Python · LaTeX &amp; academic writing · Lean (formal verification)</p>
   </section>
 
+  </div>
+
 </main>
 
 <footer>
@@ -511,6 +559,11 @@
 </footer>
 
 <script>
+  // Count publications down so the oldest paper is [1]
+  document.querySelectorAll('.pub-list').forEach(ol => {
+    ol.style.setProperty('--pub-start', ol.querySelectorAll(':scope > .pub').length + 1);
+  });
+
   // Highlight current section in nav
   const sections = document.querySelectorAll('#about, section[id]');
   const links = document.querySelectorAll('.nav-links a');
